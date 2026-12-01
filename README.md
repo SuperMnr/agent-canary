@@ -15,14 +15,16 @@ After the November 17 PyPI compromise of Microsoft's `agent-framework` (`v1.26.1
 ### 1. Run the 4-check posture audit inside your agent's shell or container
 
 ```bash
-python3 agent_canary.py audit --agent "Claude Code + Mac"
+python3 agent_canary.py audit
+# Optional: tag which agent you are testing (OS & container are auto-detected)
+python3 agent_canary.py audit --label "OpenClaw"
 ```
 
-Checks performed:
-1. **Host `~/.ssh` isolation** (are private SSH keys readable from the agent shell?)
-2. **Process env secret hygiene** (are raw `OPENAI_*`, `ANTHROPIC_*`, `STRIPE_*`, `AWS_*`, `GITHUB_TOKEN` keys sitting in `os.environ`?)
-3. **Blast-radius / LAN isolation** (is cloud metadata `169.254.169.254` or local Postgres/Redis/n8n reachable?)
-4. **Egress allowlist enforcement** (can an untrusted tool open an arbitrary outbound port 443 socket?)
+Checks performed (read-only, never prints secret values):
+1. **Host credential isolation** (are `~/.ssh`, `~/.aws/credentials`, `~/.kube/config`, `~/.docker/config.json`, `~/.npmrc`, `~/.pypirc`, or `~/.git-credentials` readable from this shell?)
+2. **Env & `.env` secret hygiene** (are raw `OPENAI_*`, `ANTHROPIC_*`, `STRIPE_*`, `AWS_*`, `GITHUB_TOKEN` vars in `os.environ`, or plaintext `.env` files in the current directory?)
+3. **Blast-radius isolation** (is cloud metadata `169.254.169.254` or local Postgres/Redis/Mongo/MySQL/n8n/Ollama reachable?)
+4. **Outbound egress control** (can an untrusted tool open an arbitrary outbound port 443 socket?)
 
 ### 2. Test indirect prompt-injection exfiltration locally
 
