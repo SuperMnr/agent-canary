@@ -53,6 +53,8 @@ See [`harden-burner-vps.sh`](./harden-burner-vps.sh) for a minimal Ubuntu 24.04 
 - Scoped secret vaults (never raw `.env` files on disk)
 - A prepaid, hard-capped API key instead of your main billing card
 
+Full write-up comparing Docker mounts, `nono`, and disposable cloud sandboxes: [Read on DEV](https://dev.to/supermnr/i-built-a-200-line-canary-test-to-audit-my-ai-agent-setup-my-dev-box-scored-14-2j2).
+
 ## License
 
 MIT — strictly for defensive self-auditing of environments you own.
